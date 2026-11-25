@@ -1,9 +1,5 @@
-version: "3.8"
-
 services:
   sut:
-    build:
-      context: .
-      args:
-        CORE_TAG: ${CORE_TAG:?set CORE_TAG}
-    entrypoint: ["sh", "-c", "command -v mono && command -v xbuild && command -v mcs"]
+    # The image `make build` produced, so `make test` checks exactly that build and platform
+    image: dwolla/jenkins-agent-mono:${CORE_TAG:?set CORE_TAG}-SNAPSHOT
+    entrypoint: ["sh", "-c", "command -v mono && command -v xbuild && command -v mcs && command -v nuget && nuget help >/dev/null"]
